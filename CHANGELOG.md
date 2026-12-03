@@ -17,6 +17,7 @@ extracts it as the GitHub release notes and fails without it.
 - The integration test bootstrap loads Germanized's `WC_GZD_Product` class: Germanized 4.2.1 hooks it in `wc-gzd-product-functions.php` while its autoloader looks for a file that does not exist, which made 40 integration tests fail with "class WC_GZD_Product not found".
 
 ### Fixed
+- Variable length: length-enabled simple products showed an unstyled underlined link "Choose length" in product listings and the Product Button block. The listing button keeps WooCommerce's markup and styling now and only its text and URL change; length-enabled variable products keep "Select options" (ADR 0029).
 - Quote mode: with the address field set to "required", the second address line (Adresszusatz) became mandatory too, blocking saving addresses in My Account and checkout. Only the first line, city, state and postcode are required now.
 - Quote mode: the Address setting also changed the shipping address in My Account and the classic checkout. It now applies to the billing address only; Blocks checkout still follows it for its address form.
 
