@@ -1,0 +1,9 @@
+# Recipes that belong to this plugin only; the template's justfile imports this file.
+
+# New ADR with its OKF mirror, index link and log entry: just adr-new "Title" "One-line description" "tag-one,tag-two"
+adr-new title description tags:
+    scripts/adr.sh new "$@"
+
+# Rewrite an ADR's OKF mirror body after editing docs/adr: just adr-sync 0031
+adr-sync number:
+    scripts/adr.sh sync "$@"
