@@ -3,7 +3,7 @@ Contributors: jaypeesolutions
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 0.5.6
+Stable tag: 0.5.7
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 8.0
@@ -21,6 +21,15 @@ The suite adds price-free Inquiries, priced Quotes, configurable checkout fields
 3. WooCommerce must be active; the plugin stays dormant without it.
 
 == Changelog ==
+
+= 0.5.7 =
+* Development tooling updated to wp-plugin-template v1.8.0 (copier update): the justfile imports an optional justfile.project, where the plugin's own recipes (just adr-new, just adr-sync) now live.
+* Development tooling updated from wp-plugin-template v1.4.0 to v1.7.0 (copier update): just recipes and release scripts, scripts/verify-release-zip.sh with scripts/release-paths.txt / scripts/release-dev-only.txt (the release ZIP is checked against the checkout in CI and the release workflow), extended scripts/check-version.sh, two more lint checks (check-ignored-sources.sh, check-code-rules.sh), wp-env ports derived from the plugin slug (8800–8899; linked worktrees keep 8900–8999), core language packs for de_DE installed in wp-env, loginAs()/probe() E2E helpers, a weekly CI run, and the template's reviewer rules and agent docs.
+* wp-env raises the WordPress memory limit to 512M (.wp-env.json).
+* The integration test bootstrap loads Germanized's WC_GZD_Product class: Germanized 4.2.1 hooks it in wc-gzd-product-functions.php while its autoloader looks for a file that does not exist, which made 40 integration tests fail with "class WC_GZD_Product not found".
+* Fix: Variable length: length-enabled simple products showed an unstyled underlined link "Choose length" in product listings and the Product Button block.
+* Fix: Quote mode: with the address field set to "required", the second address line (Adresszusatz) became mandatory too, blocking saving addresses in My Account and checkout.
+* Fix: Quote mode: the Address setting also changed the shipping address in My Account and the classic checkout.
 
 = 0.5.6 =
 * Fix: the download button of a protected file in a File block names the file in the browser's save dialog instead of "index.php".

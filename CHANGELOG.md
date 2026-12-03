@@ -10,6 +10,8 @@ extracts it as the GitHub release notes and fails without it.
 
 ## [Unreleased]
 
+## [0.5.7] - 2026-12-03
+
 ### Changed
 - Development tooling updated to wp-plugin-template v1.8.0 (`copier update`): the `justfile` imports an optional `justfile.project`, where the plugin's own recipes (`just adr-new`, `just adr-sync`) now live. No runtime changes.
 - Development tooling updated from wp-plugin-template v1.4.0 to v1.7.0 (`copier update`): `just` recipes and release scripts, `scripts/verify-release-zip.sh` with `scripts/release-paths.txt` / `scripts/release-dev-only.txt` (the release ZIP is checked against the checkout in CI and the release workflow), extended `scripts/check-version.sh`, two more lint checks (`check-ignored-sources.sh`, `check-code-rules.sh`), wp-env ports derived from the plugin slug (8800–8899; linked worktrees keep 8900–8999), core language packs for `de_DE` installed in wp-env, `loginAs()`/`probe()` E2E helpers, a weekly CI run, and the template's reviewer rules and agent docs. No runtime changes.
