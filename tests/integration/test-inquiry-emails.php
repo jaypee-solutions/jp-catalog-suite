@@ -142,6 +142,35 @@ final class Test_Inquiry_Emails extends WP_UnitTestCase {
         set_current_screen( 'front' );
     }
 
+    public function test_saved_recipient_is_shown_and_used_for_admin_emails(): void {
+        $this->capture_mail();
+        update_option( 'woocommerce_jps_cs_new_inquiry_settings', [ 'enabled' => 'yes', 'recipient' => 'orders@example.test' ] );
+        update_option( 'woocommerce_jps_cs_quote_accepted_settings', [ 'enabled' => 'yes', 'recipient' => 'quotes@example.test' ] );
+        $mailer         = WC()->mailer();
+        $mailer->emails = [];
+        $mailer->init();
+
+        $this->assertSame( 'orders@example.test', $mailer->get_emails()['JPS_CS_Email_New_Inquiry']->get_recipient() );
+        $this->assertSame( 'quotes@example.test', $mailer->get_emails()['JPS_CS_Email_Quote_Accepted']->get_recipient() );
+
+        $product = new WC_Product_Simple();
+        $product->set_name( 'Recipient test product' );
+        $product->set_sku( 'MAIL-RCPT' );
+        $product->set_regular_price( '5.00' );
+        $product->save();
+
+        $order = wc_create_order();
+        $order->add_product( $product, 1 );
+        $order->set_billing_email( 'buyer@example.test' );
+        $order->update_meta_data( '_jps_cs_inquiry', 'yes' );
+        $order->set_status( 'pending' );
+        $order->save();
+
+        $order->payment_complete();
+
+        $this->assertContains( 'orders@example.test', $this->sent_mail[0]['to'] );
+    }
+
 
     private function capture_mail(): void {
         WC()->mailer()->get_emails();
