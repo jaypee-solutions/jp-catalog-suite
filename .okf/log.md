@@ -46,3 +46,6 @@
 
 ## 2026-11-25
 * **Address setting**: Recorded ADR 0030: Quote mode Address setting applies to billing fields only; the second address line is never required; Blocks checkout needs no shipping handling because quote mode disables shipping.
+
+## 2026-12-08
+* **Admin email recipient**: New inquiry and Quote accepted emails load the saved Recipient(s) in the constructor, so the email settings overview shows it.

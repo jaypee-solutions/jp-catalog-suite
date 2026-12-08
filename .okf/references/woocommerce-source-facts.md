@@ -20,6 +20,7 @@ timestamp: 2026-11-06T00:00:00Z
 - The mini-cart footer button renders `__( 'Go to checkout', 'woocommerce' )` in WC 11.2.2 and `__( 'Checkout', 'woocommerce' )` in WC 11.3.0 (`src/Blocks/BlockTypes/MiniCartCheckoutButtonBlock.php`), unless the block's `checkoutButtonLabel` attribute is set. CI installs `latest-stable`, so a newer WooCommerce reaches CI before local caches; `render_block_data` can set the attribute.
 - `templates/single-product/add-to-cart/variable.php` has no hook inside `<table class="variations">`; only `woocommerce_after_variations_table` fires after `</table>`, so an extra row must be added client-side.
 - The variation select is styled by the blocktheme rule `.woocommerce table.variations tr td select{height:3em;padding:.9em 1.1em;font-size:var(--wp--preset--font-size--small)}` plus `min-width:75%;max-width:100%;margin-right:1em` and a `background` shorthand (transparent background); the border is the UA default.
+- `WC_Settings_Emails` renders the Recipient column with `$email->get_recipient()` on the untriggered instance (`includes/admin/settings/class-wc-settings-emails.php:516`, WC 11.3.1); custom `WC_Email` classes must assign `recipient` from `get_option( 'recipient', … )` in the constructor after `parent::__construct()`, as `WC_Email_New_Order` does, not only in `trigger()`.
 
 # Citations
 
