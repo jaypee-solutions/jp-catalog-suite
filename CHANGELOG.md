@@ -10,6 +10,8 @@ extracts it as the GitHub release notes and fails without it.
 
 ## [Unreleased]
 
+## [0.5.8] - 2026-12-08
+
 ### Fixed
 - Emails: WooCommerce → Settings → E-Mails showed the site administrator address for "New inquiry" and "Quote accepted" even after a custom Recipient(s) was saved. The overview now shows the saved recipient; delivery already used it.
 
