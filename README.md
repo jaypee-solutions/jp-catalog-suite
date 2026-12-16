@@ -86,6 +86,11 @@ Plugin options, the `jp_catalog_suite_github_token` update credential, and the `
 
 ## Development
 
+For local WordPress agent skills, run `apm install --frozen` with
+[Agent Package Manager](https://github.com/microsoft/apm) 0.40.0 and access to
+the repositories in `apm.yml`. Commit `apm.yml` and `apm.lock.yaml`, not the
+installed skills. APM is optional for building and testing the plugin.
+
 ```bash
 composer install
 npm ci
