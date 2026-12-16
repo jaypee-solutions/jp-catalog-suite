@@ -3,7 +3,11 @@ type: decision
 title: Quotes from Inquiries
 description: Shop manager sends a priced Quote from an Inquiry; the customer accepts it in My Account.
 tags: [decisions, quote-mode, inquiries]
-timestamp: 2026-11-08T00:00:00Z
+timestamp: "2026-11-08T00:00:00Z"
+sources:
+  - id: adr-0022
+    resource: "https://github.com/jaypee-solutions/jp-catalog-suite/blob/63b85024134241ff06c2052012420db48a0ca090/docs/adr/0022-quotes-from-inquiries.md"
+    title: "ADR 0022: Quotes from Inquiries"
 ---
 
 # Quotes from Inquiries

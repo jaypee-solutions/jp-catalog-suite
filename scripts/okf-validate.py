@@ -4,9 +4,9 @@
 # requires-python = ">=3.11"
 # dependencies = ["pyyaml>=6"]
 # ///
-"""Deterministic conformance checker for Open Knowledge Format (OKF) v0.1.
+"""Repository checks based on OKF v0.1, with v0.3 root metadata support.
 
-Implements the §9 conformance rules verbatim:
+Checks:
   1. Every non-reserved `.md` file contains a parseable YAML frontmatter block.
   2. Every frontmatter block contains a non-empty `type` field.
   3. Reserved filenames (`index.md`, `log.md`) follow §6 / §7 when present.
@@ -107,9 +107,12 @@ def check_index(path: Path, rel: str, is_root: bool, report: Report) -> None:
             if not isinstance(meta, dict):
                 report.err(rel, "§9.3/§11 root index.md frontmatter must be a YAML mapping")
                 meta = {}
-            extra = set(meta) - {"okf_version"}
-            if extra:
-                report.err(rel, f"§9.3/§11 root index.md frontmatter may only carry `okf_version` (found {sorted(extra)})")
+            if meta.get("okf_version") == "0.3":
+                for key in ("title", "description"):
+                    if not isinstance(meta.get(key), str) or not meta[key].strip():
+                        report.err(rel, f"root index.md requires a non-empty `{key}`")
+            elif set(meta) - {"okf_version"}:
+                report.err(rel, "legacy root index.md frontmatter may only carry `okf_version`")
 
 
 def check_log(path: Path, rel: str, report: Report) -> None:
@@ -178,7 +181,7 @@ def validate(bundle: Path) -> Report:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Validate an OKF v0.1 bundle.")
+    ap = argparse.ArgumentParser(description="Run repository OKF structure and link checks.")
     ap.add_argument("bundle", type=Path, nargs="?", default=Path(".okf"), help="path to the bundle directory")
     ap.add_argument("--strict", action="store_true", help="treat warnings as errors")
     ap.add_argument("--json", action="store_true", help="emit a JSON report")
@@ -203,7 +206,7 @@ def main() -> int:
         }, indent=2))
         return 0 if not failed else 1
 
-    print(f"OKF v0.1 conformance — {args.bundle}")
+    print(f"OKF structure and links — {args.bundle}")
     print(f"  concepts: {r.concepts}   index.md: {r.indexes}   log.md: {r.logs}")
     for e in r.errors:
         print(f"  \033[31m✗ ERROR\033[0m  {e}")

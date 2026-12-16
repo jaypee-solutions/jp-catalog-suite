@@ -3,7 +3,11 @@ type: decision
 title: Quote mode address setting is billing-only
 description: The Quote mode Address setting applies to billing fields only; the second address line is never required and shipping addresses stay untouched.
 tags: [quote-mode, checkout]
-timestamp: 2026-11-25T00:00:00Z
+timestamp: "2026-11-25T00:00:00Z"
+sources:
+  - id: adr-0030
+    resource: "https://github.com/jaypee-solutions/jp-catalog-suite/blob/63b85024134241ff06c2052012420db48a0ca090/docs/adr/0030-quote-mode-address-setting-is-billing-only.md"
+    title: "ADR 0030: Quote mode address setting is billing-only"
 ---
 
 # Quote mode address setting is billing-only
