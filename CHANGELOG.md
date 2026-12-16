@@ -10,11 +10,21 @@ extracts it as the GitHub release notes and fails without it.
 
 ## [Unreleased]
 
-### Changed
-- Development tooling updated from wp-plugin-template v1.4.0 to v1.7.0 (`copier update`): `just` recipes and release scripts, `scripts/verify-release-zip.sh` with `scripts/release-paths.txt` / `scripts/release-dev-only.txt` (the release ZIP is checked against the checkout in CI and the release workflow), extended `scripts/check-version.sh`, two more lint checks (`check-ignored-sources.sh`, `check-code-rules.sh`), wp-env ports derived from the plugin slug (8800–8899; linked worktrees keep 8900–8999), core language packs for `de_DE` installed in wp-env, `loginAs()`/`probe()` E2E helpers, a weekly CI run, and the template's reviewer rules and agent docs. No runtime changes.
-- wp-env raises the WordPress memory limit to 512M (`.wp-env.json`). With the latest WooCommerce and Germanized, booting WP-CLI in the wp-env `cli` container came close to PHP's 128M limit (108 MB measured locally) and the CI `integration` job failed at `npm run env:start` with "Allowed memory size of 134217728 bytes exhausted". No runtime changes.
+## [0.5.8] - 2026-12-08
 
 ### Fixed
+- Emails: WooCommerce → Settings → E-Mails showed the site administrator address for "New inquiry" and "Quote accepted" even after a custom Recipient(s) was saved. The overview now shows the saved recipient; delivery already used it.
+
+## [0.5.7] - 2026-12-03
+
+### Changed
+- Development tooling updated to wp-plugin-template v1.8.0 (`copier update`): the `justfile` imports an optional `justfile.project`, where the plugin's own recipes (`just adr-new`, `just adr-sync`) now live. No runtime changes.
+- Development tooling updated from wp-plugin-template v1.4.0 to v1.7.0 (`copier update`): `just` recipes and release scripts, `scripts/verify-release-zip.sh` with `scripts/release-paths.txt` / `scripts/release-dev-only.txt` (the release ZIP is checked against the checkout in CI and the release workflow), extended `scripts/check-version.sh`, two more lint checks (`check-ignored-sources.sh`, `check-code-rules.sh`), wp-env ports derived from the plugin slug (8800–8899; linked worktrees keep 8900–8999), core language packs for `de_DE` installed in wp-env, `loginAs()`/`probe()` E2E helpers, a weekly CI run, and the template's reviewer rules and agent docs. No runtime changes.
+- wp-env raises the WordPress memory limit to 512M (`.wp-env.json`). With the latest WooCommerce and Germanized, booting WP-CLI in the wp-env `cli` container came close to PHP's 128M limit (108 MB measured locally) and the CI `integration` job failed at `npm run env:start` with "Allowed memory size of 134217728 bytes exhausted". No runtime changes.
+- The integration test bootstrap loads Germanized's `WC_GZD_Product` class: Germanized 4.2.1 hooks it in `wc-gzd-product-functions.php` while its autoloader looks for a file that does not exist, which made 40 integration tests fail with "class WC_GZD_Product not found".
+
+### Fixed
+- Variable length: length-enabled simple products showed an unstyled underlined link "Choose length" in product listings and the Product Button block. The listing button keeps WooCommerce's markup and styling now and only its text and URL change; length-enabled variable products keep "Select options" (ADR 0029).
 - Quote mode: with the address field set to "required", the second address line (Adresszusatz) became mandatory too, blocking saving addresses in My Account and checkout. Only the first line, city, state and postcode are required now.
 - Quote mode: the Address setting also changed the shipping address in My Account and the classic checkout. It now applies to the billing address only; Blocks checkout still follows it for its address form.
 

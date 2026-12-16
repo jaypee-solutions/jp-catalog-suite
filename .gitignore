@@ -9,9 +9,8 @@ node_modules/
 languages/*.mo
 *.log
 .DS_Store
+apm_modules/
+/.apm-local/
 /.agents/
 /tests/e2e/zz-*.spec.ts
-
-# APM dependencies
-apm_modules/
 HANDOFF.md

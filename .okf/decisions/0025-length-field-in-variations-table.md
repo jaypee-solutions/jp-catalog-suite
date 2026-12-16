@@ -3,7 +3,11 @@ type: decision
 title: Length field in the variations table
 description: Length input becomes a row of the variations table on variable products, styled like the variation select, with live inline validation.
 tags: [variable-length, frontend]
-timestamp: 2026-11-13T00:00:00Z
+timestamp: "2026-11-13T00:00:00Z"
+sources:
+  - id: adr-0025
+    resource: "https://github.com/jaypee-solutions/jp-catalog-suite/blob/63b85024134241ff06c2052012420db48a0ca090/docs/adr/0025-length-field-in-variations-table.md"
+    title: "ADR 0025: Length field in the variations table"
 ---
 
 # Length field in the variations table

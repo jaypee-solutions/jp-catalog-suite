@@ -21,8 +21,8 @@ final class Email_Quote_Accepted extends \WC_Email {
         $this->template_base  = PLUGIN_DIR . 'templates/';
         $this->template_html  = 'emails/quote-accepted.php';
         $this->template_plain = 'emails/plain/quote-accepted.php';
-        $this->recipient      = get_option( 'admin_email' );
         parent::__construct();
+        $this->recipient      = $this->get_option( 'recipient', get_option( 'admin_email' ) );
     }
 
     public function init_form_fields(): void {
@@ -41,7 +41,6 @@ final class Email_Quote_Accepted extends \WC_Email {
             return;
         }
         $this->setup_locale();
-        $this->recipient = $this->get_option( 'recipient', get_option( 'admin_email' ) );
         $this->placeholders['{order_number}'] = $this->object->get_order_number();
         $this->placeholders['{order_date}']   = wc_format_datetime( $this->object->get_date_created() );
         if ( $this->is_enabled() && $this->get_recipient() ) {

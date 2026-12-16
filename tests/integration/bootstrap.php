@@ -35,6 +35,12 @@ tests_add_filter(
         if ( is_readable( $germanized_file ) ) {
             require_once $germanized_file;
             require_once $germanized_dir . '/includes/wc-gzd-core-functions.php';
+            // Germanized 4.2.1 hooks WC_GZD_Product::clear_empty_price_html_cache in wc-gzd-product-functions.php; its
+            // autoloader looks for includes/class-wc-gzd-product.php, which does not exist (the class is in includes/abstracts/).
+            $germanized_product = $germanized_dir . '/includes/abstracts/abstract-wc-gzd-product.php';
+            if ( is_readable( $germanized_product ) && ! class_exists( 'WC_GZD_Product', false ) ) {
+                require_once $germanized_product;
+            }
         }
         require_once dirname( __DIR__, 2 ) . '/jp-catalog-suite.php';
     }

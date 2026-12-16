@@ -4,6 +4,9 @@
 set shell := ["bash", "-euo", "pipefail", "-c"]
 set positional-arguments
 
+# Recipes that belong to this plugin only go in justfile.project, which the template never touches.
+import? 'justfile.project'
+
 default:
     @just --list
 
@@ -50,13 +53,6 @@ release-start version *readme_lines:
 release-publish version:
     scripts/release-publish.sh "$@"
 
-# New ADR with its OKF mirror, index link and log entry: just adr-new "Title" "One-line description" "tag-one,tag-two"
-adr-new title description tags:
-    scripts/adr.sh new "$@"
-
-# Rewrite an ADR's OKF mirror body after editing docs/adr: just adr-sync 0031
-adr-sync number:
-    scripts/adr.sh sync "$@"
 # Cache and encoding headers of a page, as a guest and optionally with a login cookie: just headers URL ["name=value; ..."]
 headers url cookie="":
     scripts/headers.sh "$@"

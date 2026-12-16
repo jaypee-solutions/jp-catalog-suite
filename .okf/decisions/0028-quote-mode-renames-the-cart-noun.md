@@ -3,7 +3,11 @@ type: decision
 title: Quote mode renames the cart noun
 description: Quote mode replaces the cart noun in all storefront WooCommerce strings, PHP and block JavaScript, and relabels the variable product button.
 tags: [quote-mode, frontend]
-timestamp: 2026-11-17T00:00:00Z
+timestamp: "2026-11-17T00:00:00Z"
+sources:
+  - id: adr-0028
+    resource: "https://github.com/jaypee-solutions/jp-catalog-suite/blob/63b85024134241ff06c2052012420db48a0ca090/docs/adr/0028-quote-mode-renames-the-cart-noun.md"
+    title: "ADR 0028: Quote mode renames the cart noun"
 ---
 
 # Quote mode renames the cart noun

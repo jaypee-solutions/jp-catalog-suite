@@ -42,6 +42,10 @@ final class Germanized_Integration {
             return;
         }
 
+        // Germanized renders interactive mini-cart notices independently of shopmarks.
+        add_filter( 'woocommerce_gzd_show_mini_cart_totals_tax_notice', '__return_false' );
+        add_filter( 'woocommerce_gzd_shipping_costs_cart_text', '__return_empty_string' );
+
         foreach (
             [
                 'wc_gzd_get_single_product_shopmarks',

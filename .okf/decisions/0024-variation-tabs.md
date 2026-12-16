@@ -3,7 +3,11 @@ type: decision
 title: Variation tabs
 description: Variations own tabs, managed in the variation panel and shown (or replacing a parent tab) while the variation is selected.
 tags: [product-tabs, admin-ui]
-timestamp: 2026-11-10T00:00:00Z
+timestamp: "2026-11-10T00:00:00Z"
+sources:
+  - id: adr-0024
+    resource: "https://github.com/jaypee-solutions/jp-catalog-suite/blob/63b85024134241ff06c2052012420db48a0ca090/docs/adr/0024-variation-tabs.md"
+    title: "ADR 0024: Variation tabs"
 ---
 
 # Variation tabs
