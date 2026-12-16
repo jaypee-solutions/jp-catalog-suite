@@ -10,8 +10,10 @@
 	font-size: var(--wp--preset--font-size--small);
 }
 
+/* Intrinsic control widths differ when the theme narrows the value column. */
+table.variations:has(tr.jps-cs-length) td.value select,
 tr.jps-cs-length input[name="jps_cs_length"] {
-	min-width: 75%;
+	width: 75%;
 	margin-right: 1em;
 }
 
