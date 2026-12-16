@@ -3,7 +3,11 @@ type: decision
 title: Length loop button keeps WooCommerce markup
 description: Listing buttons of length-enabled products keep WooCommerce markup; simple products read Choose length, variable products keep Select options.
 tags: [variable-length, frontend]
-timestamp: 2026-11-24T00:00:00Z
+timestamp: "2026-11-24T00:00:00Z"
+sources:
+  - id: adr-0029
+    resource: "https://github.com/jaypee-solutions/jp-catalog-suite/blob/63b85024134241ff06c2052012420db48a0ca090/docs/adr/0029-length-loop-button-keeps-woocommerce-markup.md"
+    title: "ADR 0029: Length loop button keeps WooCommerce markup"
 ---
 
 # Length loop button keeps WooCommerce markup

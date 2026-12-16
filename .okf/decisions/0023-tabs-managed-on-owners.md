@@ -3,7 +3,11 @@ type: decision
 title: Tabs managed on their owners
 description: Single-owner tabs managed on product, category and settings screens through a block-editor dialog.
 tags: [product-tabs, admin-ui]
-timestamp: 2026-11-10T00:00:00Z
+timestamp: "2026-11-10T00:00:00Z"
+sources:
+  - id: adr-0023
+    resource: "https://github.com/jaypee-solutions/jp-catalog-suite/blob/63b85024134241ff06c2052012420db48a0ca090/docs/adr/0023-tabs-managed-on-owners.md"
+    title: "ADR 0023: Tabs managed on their owners"
 ---
 
 # Tabs managed on their owners

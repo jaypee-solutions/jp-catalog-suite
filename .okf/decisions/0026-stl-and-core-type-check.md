@@ -3,7 +3,11 @@ type: decision
 title: STL uploads and the core type check
 description: STL and other common 3D formats join the default CAD types, and the upload type override now applies when core passes no MIME list.
 tags: [protected-files]
-timestamp: 2026-11-16T00:00:00Z
+timestamp: "2026-11-16T00:00:00Z"
+sources:
+  - id: adr-0026
+    resource: "https://github.com/jaypee-solutions/jp-catalog-suite/blob/63b85024134241ff06c2052012420db48a0ca090/docs/adr/0026-stl-and-core-type-check.md"
+    title: "ADR 0026: STL uploads and the core type check"
 ---
 
 # STL uploads and the core type check

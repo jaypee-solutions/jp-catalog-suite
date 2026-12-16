@@ -3,7 +3,11 @@ type: decision
 title: Protected files stay in the Media Library
 description: Protected CAD files remain attachments; a custom file manager is rejected at this scale, with revisit triggers and hardening options.
 tags: [protected-files]
-timestamp: 2026-11-17T00:00:00Z
+timestamp: "2026-11-17T00:00:00Z"
+sources:
+  - id: adr-0027
+    resource: "https://github.com/jaypee-solutions/jp-catalog-suite/blob/63b85024134241ff06c2052012420db48a0ca090/docs/adr/0027-protected-files-stay-in-the-media-library.md"
+    title: "ADR 0027: Protected files stay in the Media Library"
 ---
 
 # Protected files stay in the Media Library
