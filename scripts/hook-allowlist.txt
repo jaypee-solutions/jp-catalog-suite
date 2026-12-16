@@ -183,6 +183,9 @@ woocommerce_analytics_clauses_*
 # Germanized for WooCommerce (pinned in .wp-env.json):
 # do_action( 'woocommerce_gzd_registered_legal_checkboxes', $this ) in includes/class-wc-gzd-legal-checkbox-manager.php:926.
 woocommerce_gzd_registered_legal_checkboxes
+# Germanized interactive mini-cart notices: src/Blocks/MiniCart.php and includes/wc-gzd-core-functions.php.
+woocommerce_gzd_show_mini_cart_totals_tax_notice
+woocommerce_gzd_shipping_costs_cart_text
 
 # This plugin's own hooks. The own prefix is jps_cs_, not jp_catalog_suite_, so they are listed by exact name.
 # jps_cs_purge_download_log: cron event scheduled with wp_schedule_event() in includes/class-download-log.php:31.
